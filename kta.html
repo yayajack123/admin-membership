@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garda NasDem Hub | Admin</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('shop-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="shop-dashboard.css"><link rel="stylesheet" href="kta.css">
+</head>
+<body data-page="kta">
+<a class="skip" href="#main">Lewati ke konten</a>
+<div class="mobile-bar"><a class="brand-lockup" href="index.html"><img src="assets/garda-nasdem-hub.png" alt=""><span>Garda NasDem Hub</span></a><button class="menu-button" aria-label="Buka navigasi" aria-controls="sidebar" aria-expanded="false"></button></div>
+<div class="layout"><aside class="sidebar" id="sidebar"><a class="brand-lockup desktop-logo" href="index.html"><img src="assets/garda-nasdem-hub.png" alt=""><span>Garda NasDem Hub</span></a><nav aria-label="Navigasi utama" id="navigation"></nav><div class="sidebar-footer"><label class="role-label" for="role">Peran demo</label><select id="role" aria-label="Peran demo"><option value="super">Super Admin</option><option value="admin">Admin Provinsi</option></select><div class="profile"><span class="avatar">DU</span><span id="profile-name">Super Admin</span></div></div></aside>
+<main id="main" class="main"><div class="page-heading"><div><div class="breadcrumb" id="breadcrumb">Panel</div><h1 id="page-title">Dashboard</h1></div><button class="theme-toggle" type="button" aria-label="Ganti tema"></button></div><p class="demo-note" id="demo-note">Prototipe lokal · Semua data dan tindakan adalah simulasi.</p><div id="view"></div></main></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-button" data-close aria-label="Tutup"></button></div><div id="dialog-body"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="heroicons.js"></script>
+<script src="app.js"></script>
+</body></html>

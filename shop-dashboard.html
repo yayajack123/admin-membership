@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Dashboard | Filament Demo</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("shop-theme") || "light"; } catch (_) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop-dashboard.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mobile-bar"><a class="logo" href="shop-dashboard.html">filament<span>✦</span></a><button class="menu-button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="logo desktop-logo" href="shop-dashboard.html">filament<span>✦</span></a>
+    <label class="global-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search navigation" aria-label="Search navigation"><kbd>⌘ K</kbd></label>
+    <nav aria-label="Main navigation">
+      <div class="nav-top">
+        <a href="https://demo.filamentphp.com/" class="nav-item"><span class="nav-icon">⌂</span>Welcome</a>
+        <a href="shop-dashboard.html" class="nav-item active" aria-current="page"><span class="nav-icon">🛒</span>Shop Dashboard</a>
+        <a href="https://demo.filamentphp.com/hr" class="nav-item"><span class="nav-icon">▣</span>HR Dashboard</a>
+      </div>
+      <details open><summary>Shop</summary><div class="nav-group">
+        <a class="nav-item" href="https://demo.filamentphp.com/shop/products"><span class="nav-icon">ϟ</span>Products <span class="badge">7</span></a>
+        <a class="nav-item" href="https://demo.filamentphp.com/shop/orders"><span class="nav-icon">♧</span>Orders <span class="badge">147</span></a>
+        <a class="nav-item" href="https://demo.filamentphp.com/shop/customers"><span class="nav-icon">♧</span>Customers</a>
+        <a class="nav-item" href="https://demo.filamentphp.com/shop/brands"><span class="nav-icon">▣</span>Brands</a>
+        <a class="nav-item" href="https://demo.filamentphp.com/shop/categories"><span class="nav-icon">◇</span>Product Categories</a>
+      </div></details>
+      <details open><summary>HR</summary><div class="nav-group"><a class="nav-item" href="https://demo.filamentphp.com/hr/employees"><span class="nav-icon">♙</span>Employees</a><a class="nav-item" href="https://demo.filamentphp.com/hr/departments"><span class="nav-icon">▦</span>Departments</a><a class="nav-item" href="https://demo.filamentphp.com/hr/leave-requests"><span class="nav-icon">□</span>Leave Requests <span class="badge">88</span></a><a class="nav-item" href="https://demo.filamentphp.com/hr/expenses"><span class="nav-icon">▤</span>Expenses <span class="badge">50</span></a></div></details>
+      <details open><summary>Projects</summary><div class="nav-group"><a class="nav-item" href="https://demo.filamentphp.com/projects"><span class="nav-icon">▱</span>Projects <span class="badge">8</span></a><a class="nav-item" href="https://demo.filamentphp.com/tasks"><span class="nav-icon">✓</span>Tasks <span class="badge">31</span></a><a class="nav-item" href="https://demo.filamentphp.com/timesheets"><span class="nav-icon">◷</span>Timesheets</a></div></details>
+      <details open><summary>Blog</summary><div class="nav-group"><a class="nav-item" href="https://demo.filamentphp.com/blog/posts"><span class="nav-icon">▤</span>Posts</a><a class="nav-item" href="https://demo.filamentphp.com/blog/categories"><span class="nav-icon">◇</span>Post Categories</a><a class="nav-item" href="https://demo.filamentphp.com/blog/authors"><span class="nav-icon">♙</span>Authors</a></div></details>
+    </nav>
+    <div class="sidebar-footer"><a class="nav-item" href="https://demo.filamentphp.com/"><span class="nav-icon">♧</span>Notifications <span class="badge">7</span></a><div class="profile"><span class="avatar">DU</span> Demo User</div></div>
+  </aside>
+  <main id="main" class="main">
+    <div class="page-heading"><h1>Shop Dashboard</h1><button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾ <span>Dark mode</span></button></div>
+    <section class="filters panel" aria-label="Dashboard filters">
+      <label>Start date<input type="date" id="start"></label><label>End date<input type="date" id="end"></label>
+      <label>Order status<select id="status"><option value="">Select an option</option><option>New</option><option>Processing</option><option>Shipped</option><option>Cancelled</option></select></label>
+      <label>Product category<select id="category"><option value="">Select an option</option><option>Home</option><option>Accessories</option><option>Clothing</option></select></label>
+    </section>
+    <p class="demo-note" id="filter-note" aria-live="polite">Demo data · Filters apply to flagged orders where data is available</p>
+    <section class="stats" aria-label="Shop statistics">
+      <article class="stat panel green"><p>Repeat Customer Rate</p><strong>20.6%</strong><div class="stat-detail">219 of 1063 customers <span>⟳</span></div><svg viewBox="0 0 210 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C30 20 44 19 65 16 S93 12 112 16 S142 22 164 16 S190 13 210 15 L210 24 L0 24Z"/><path class="line" d="M0 14 C30 20 44 19 65 16 S93 12 112 16 S142 22 164 16 S190 13 210 15"/></svg></article>
+      <article class="stat panel blue"><p>Avg Items / Order</p><strong>3.1</strong><div class="stat-detail">3148 items, 1023 orders <span>🛒</span></div><svg viewBox="0 0 210 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 C30 17 42 14 62 14 S91 20 114 11 S147 8 168 13 S193 18 210 22 L210 24 L0 24Z"/><path class="line" d="M0 8 C30 17 42 14 62 14 S91 20 114 11 S147 8 168 13 S193 18 210 22"/></svg></article>
+      <article class="stat panel red"><p>Cancellation Rate</p><strong>10.8%</strong><div class="stat-detail">110 cancelled orders <span>⊗</span></div><svg viewBox="0 0 210 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 C30 14 51 4 71 10 S99 18 125 17 S168 24 210 14 L210 24 L0 24Z"/><path class="line" d="M0 16 C30 14 51 4 71 10 S99 18 125 17 S168 24 210 14"/></svg></article>
+      <article class="stat panel green"><p>Revenue / Customer</p><strong>$998.15</strong><div class="stat-detail">$1,061,037 total revenue <span>＄</span></div><svg viewBox="0 0 210 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 C25 6 47 10 68 17 S95 22 120 15 S148 7 171 11 S193 20 210 17 L210 24 L0 24Z"/><path class="line" d="M0 16 C25 6 47 10 68 17 S95 22 120 15 S148 7 171 11 S193 20 210 17"/></svg></article>
+    </section>
+    <div class="chart-grid">
+      <section class="panel chart"><h2>Orders Year-over-Year</h2><div class="chart-body"><svg viewBox="0 0 400 230" role="img" aria-label="Orders over the last 12 months compared with the previous 12 months"><g class="grid"><path d="M35 20H390 M35 57H390 M35 94H390 M35 131H390 M35 168H390"/></g><g class="axis"><text x="4" y="24">110</text><text x="10" y="61">90</text><text x="10" y="98">70</text><text x="10" y="135">50</text><text x="10" y="172">30</text></g><path class="area-blue" d="M35 156 L67 140 L99 146 L131 98 L163 123 L195 75 L227 66 L259 87 L291 101 L323 63 L355 12 L387 118 L387 181 L35 181Z"/><polyline class="line-blue" points="35,156 67,140 99,146 131,98 163,123 195,75 227,66 259,87 291,101 323,63 355,12 387,118"/><polyline class="line-muted" points="35,163 67,174 99,169 131,156 163,127 195,132 227,110 259,133 291,123 323,157 355,114 387,168"/><g class="months"><text x="30" y="205">Nov</text><text x="95" y="205">Jan</text><text x="160" y="205">Mar</text><text x="225" y="205">May</text><text x="290" y="205">Jul</text><text x="355" y="205">Sep</text></g></svg><div class="legend"><span><i class="key blue-key"></i>Last 12 Months</span><span><i class="key muted-key"></i>Prior 12 Months</span></div></div></section>
+      <section class="panel chart"><h2>Customer Growth</h2><div class="chart-body"><svg viewBox="0 0 400 230" role="img" aria-label="New customers by month"><g class="grid"><path d="M35 20H390 M35 57H390 M35 94H390 M35 131H390 M35 168H390"/></g><g class="axis"><text x="4" y="24">140</text><text x="4" y="61">120</text><text x="4" y="98">100</text><text x="10" y="135">80</text><text x="10" y="172">60</text></g><path class="area-green" d="M35 146 L67 164 L99 120 L131 120 L163 103 L195 93 L227 79 L259 96 L291 55 L323 105 L355 32 L387 145 L387 181 L35 181Z"/><polyline class="line-green" points="35,146 67,164 99,120 131,120 163,103 195,93 227,79 259,96 291,55 323,105 355,32 387,145"/><g class="months"><text x="30" y="205">Nov</text><text x="95" y="205">Jan</text><text x="160" y="205">Mar</text><text x="225" y="205">May</text><text x="290" y="205">Jul</text><text x="355" y="205">Sep</text></g></svg><div class="legend"><span><i class="key green-key"></i>New Customers</span></div></div></section>
+    </div>
+    <section class="panel orders"><div class="section-heading"><h2>Flagged Orders</h2><label class="table-search"><span aria-hidden="true">⌕</span><input type="search" id="order-search" placeholder="Search" aria-label="Search flagged orders"></label></div><div class="result-count" id="result-count">5 results</div><div class="table-scroll"><table><thead><tr><th>Number</th><th>Customer</th><th>Status</th><th>Total price</th><th>Days old</th><th>Issue</th></tr></thead><tbody id="orders-body"><tr data-status="Processing"><td>OR647650</td><td>Haleigh Reichel</td><td><span class="status processing">Processing</span></td><td>$691.03</td><td>722</td><td>Stuck in processing</td></tr><tr data-status="New"><td>OR405941</td><td>Kameron Collier</td><td><span class="status new">New</span></td><td>$723.88</td><td>711</td><td>Awaiting processing</td></tr><tr data-status="Processing"><td>OR867576</td><td>Cornell Bergnaum</td><td><span class="status processing">Processing</span></td><td>$842.26</td><td>708</td><td>Stuck in processing</td></tr><tr data-status="New"><td>OR382261</td><td>Mrs. Mertie Kessler</td><td><span class="status new">New</span></td><td>$577.02</td><td>702</td><td>Awaiting processing</td></tr><tr data-status="Processing"><td>OR591483</td><td>Vita Hansen</td><td><span class="status processing">Processing</span></td><td>$971.23</td><td>699</td><td>Stuck in processing</td></tr></tbody></table><p id="empty" class="empty" hidden>No flagged orders match your search.</p></div><div class="table-footer">Showing sample flagged orders</div></section>
+    <div class="chart-grid secondary"><section class="panel chart"><h2>Top Products by Revenue</h2><div class="placeholder-chart"><div><span>Home accessories</span><b style="--width:88%"></b></div><div><span>Clothing</span><b style="--width:70%"></b></div><div><span>Kitchen</span><b style="--width:53%"></b></div><small>Illustrative demo data</small></div></section><section class="panel chart"><h2>Customer Segments</h2><div class="segment"><div class="donut" aria-hidden="true"></div><div><p><i class="dot blue-dot"></i>New customers</p><p><i class="dot green-dot"></i>Repeat customers</p><small>Illustrative demo data</small></div></div></section></div>
+  </main>
+</div>
+<script>
+const themeToggle = document.querySelector('.theme-toggle');
+function renderTheme() { const light = document.documentElement.dataset.theme === 'light'; themeToggle.innerHTML = light ? '☾ <span>Dark mode</span>' : '☀ <span>Light mode</span>'; themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode'); }
+themeToggle.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem('shop-theme', next); } catch (_) {} renderTheme(); });
+renderTheme();
+const menu = document.querySelector('.menu-button');
+menu.addEventListener('click', () => { const open = document.body.classList.toggle('nav-open'); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); });
+const search = document.querySelector('#order-search'); const status = document.querySelector('#status'); const rows = [...document.querySelectorAll('#orders-body tr')];
+function updateOrders() { const q = search.value.trim().toLowerCase(); let count = 0; rows.forEach(row => { const show = row.textContent.toLowerCase().includes(q) && (!status.value || row.dataset.status === status.value); row.hidden = !show; if (show) count++; }); document.querySelector('#result-count').textContent = `${count} ${count === 1 ? 'result' : 'results'}`; document.querySelector('#empty').hidden = count > 0; }
+search.addEventListener('input', updateOrders); status.addEventListener('change', updateOrders);
+document.querySelectorAll('#start, #end, #category').forEach(field => field.addEventListener('change', () => { document.querySelector('#filter-note').textContent = 'Demo data · Date and category filters are visual only; sample orders have no associated dates or categories.'; }));
+document.querySelector('.global-search input').addEventListener('input', event => { const q = event.target.value.toLowerCase(); document.querySelectorAll('nav .nav-item').forEach(item => item.hidden = !item.textContent.toLowerCase().includes(q)); });
+document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); document.querySelector('.global-search input').focus(); } if (event.key === 'Escape' && document.body.classList.contains('nav-open')) menu.click(); });
+</script>
+</body>
+</html>

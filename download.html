@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Download APK Garda NasDem Hub untuk Android dan ikuti panduan instalasinya.">
+  <title>Download aplikasi | Garda NasDem Hub</title>
+  <link rel="icon" href="assets/garda-nasdem-hub.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="download.css">
+  <link rel="stylesheet" href="assets/download/motion/motion.css">
+</head>
+<body>
+  <!-- Software. Brand navy/yellow, Manrope; utility split replaces the dealt centred hero to respect the single-section brief. Client-supplied app mockups; installation guide in a native dialog. No navigation or footer. -->
+  <a class="skip" href="#download">Lewati ke konten</a>
+  <main>
+    <section id="download" aria-labelledby="download-title">
+      <div class="download-layout">
+        <div class="download-intro">
+          <div class="brand"><img src="assets/garda-nasdem-hub.png" alt="" width="48" height="48"><span>Garda NasDem Hub</span></div>
+          <div class="intro-copy">
+            <h1 id="download-title">Garda NasDem Hub,<br>di ponsel Anda.</h1>
+            <p class="lead">Download file APK untuk memasang aplikasi di Android.</p>
+            <div class="download-action">
+              <div class="action-row">
+              <a class="btn btn--primary" id="download-apk" aria-disabled="true" aria-describedby="apk-status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-4.5-4.5L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>Download APK Android</a>
+              <button class="guide-trigger" type="button" aria-haspopup="dialog" aria-controls="install-dialog">Panduan instalasi <span aria-hidden="true">↗</span></button>
+              </div>
+              <p class="download-meta" id="apk-status" role="status">File APK belum tersedia.</p>
+            </div>
+          </div>
+          <p class="platform-note">Khusus Android. Versi iPhone belum tersedia.</p>
+        </div>
+        <div class="app-preview" aria-label="Tampilan aplikasi Garda NasDem Hub">
+          <img class="phone phone-welcome" src="assets/download/app-welcome.png" alt="Halaman selamat datang Garda NasDem Hub" width="1194" height="2505">
+          <img class="phone phone-home" src="assets/download/app-home.png" alt="Beranda aplikasi dengan KTA dan pintasan anggota" width="1194" height="2505">
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <div class="modal-header"><span>Garda NasDem Hub</span><button class="close-dialog" type="button" aria-label="Tutup panduan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button></div>
+        <div class="install-guide">
+          <div class="guide-heading"><h2 id="install-title">Panduan instalasi Android</h2><p>Ikuti panduan ini di ponsel Android Anda.</p></div>
+          <ol class="steps">
+            <li><span class="step-number" aria-hidden="true">01</span><div><h3>Download file APK</h3><p>Tekan tombol download, lalu buka file APK di folder <strong>Download</strong>.</p></div></li>
+            <li><span class="step-number" aria-hidden="true">02</span><div><h3>Izinkan instalasi</h3><p>Jika diminta, buka <strong>Setelan</strong> dan aktifkan <strong>Izinkan dari sumber ini</strong> untuk browser atau pengelola file.</p></div></li>
+            <li><span class="step-number" aria-hidden="true">03</span><div><h3>Instal dan buka aplikasi</h3><p>Kembali ke APK, pilih <strong>Instal</strong>, lalu <strong>Buka</strong>. Nonaktifkan kembali izin instalasi setelah selesai.</p></div></li>
+          </ol>
+          <div class="install-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" data-slot="icon"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/></svg><p>Menu dapat berbeda. Jika diblokir, ikuti petunjuk Android. Tetap aktifkan Play Protect.</p></div>
+        </div>
+    <div class="modal-footer"><button class="btn btn--secondary close-dialog" type="button">Tutup panduan</button></div>
+  </dialog>
+  <script src="download.js"></script>
+  <script type="module" src="assets/download/motion/motion.js"></script>
+</body>
+</html>
