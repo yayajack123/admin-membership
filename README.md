@@ -1,33 +1,153 @@
-# Garda NasDem Hub — prototipe admin
+# Garda NasDem Hub
 
-Buka `index.html` di browser. Prototipe menggunakan HTML, CSS, dan JavaScript lokal; tidak memerlukan instalasi atau backend. Inter memerlukan koneksi ke Google Fonts dan akan memakai font sistem jika tidak tersedia. Editor artikel menggunakan CKEditor 5 melalui CDN dan memerlukan koneksi internet; jika tidak tersedia, kolom teks biasa tetap dapat digunakan.
+Project HTML, CSS, dan JavaScript yang berisi prototipe panel admin serta landing page untuk kebutuhan download APK Android Garda NasDem Hub. Keduanya dapat dibuka tanpa instalasi dependensi atau backend.
 
-Semua nama, angka, dokumen, akun, dan tindakan adalah contoh. Perubahan tersimpan di penyimpanan browser; gunakan **Reset data contoh** pada sidebar untuk mengembalikan data awal. Pilih **Peran demo** untuk melihat perbedaan akses Super Admin dan Admin Provinsi DKI Jakarta. Fitur ini adalah simulasi tampilan, bukan sistem keamanan atau autentikasi.
+## Mulai menggunakan
 
-Publikasi konten tidak mengirim notifikasi, dokumen SK tidak diunggah, dan KTA bukan kartu resmi. Nomor, template, QR, struktur organisasi, dan aset yang belum ditetapkan menggunakan contoh atau placeholder.
+| Halaman | File | Kegunaan |
+| --- | --- | --- |
+| Landing page download APK Android | `download.html` | Menampilkan tombol download, mockup aplikasi, dan panduan instalasi Android. |
+| Panel admin | `index.html` | Membuka dashboard prototipe dan navigasi pengelolaan anggota. |
 
-Setiap menu memiliki file HTML sendiri (misalnya `statistik.html` dan `anggota.html`), dengan `app.js` dan `shop-dashboard.css` sebagai logika dan gaya bersama. Pilihan peran demo dipertahankan selama sesi browser agar akses tetap konsisten saat berpindah halaman.
+Buka file HTML langsung di browser. Untuk pengembangan melalui server lokal, jalankan dari direktori project:
 
-Filter anggota dan statistik mendukung provinsi, kota, dan unit. Data anggota, antrean perubahan jabatan contoh, serta unit organisasi dapat dikelola dalam simulasi lokal. Pratinjau artikel dapat menyimpan gambar contoh maksimal 500 KB per gambar dalam penyimpanan browser; kapasitas total bergantung pada browser. Berkas SK, akun, KTA resmi, sinkronisasi anggota, dan notifikasi tetap memerlukan backend.
+```sh
+python3 -m http.server 8000
+```
 
-Audit mockup: Dashboard dan Statistik menampilkan kartu status; Organisasi menampilkan hierarki wilayah contoh, dan pilihan wewenang admin disimpan sebagai simulasi tanpa membatasi akses. Detail SK menyediakan pratinjau PDF dokumen contoh; Pratinjau KTA dua sisi mengikuti Figma; PDF KTA dibuat melalui dialog cetak browser. Kartu dan QR adalah contoh, bukan kartu resmi. Data master wilayah hanya mencakup wilayah contoh di prototipe.
+Lalu buka [landing page download](http://localhost:8000/download.html) atau [panel admin](http://localhost:8000/).
 
-Keputusan PM yang masih diperlukan: tingkatan dan cakupan admin (K-02), login (K-03), aset resmi KTA (K-04), kewenangan dan menu agenda (K-05/K-06), verifikasi perubahan data (K-07), akses Statistik (K-08), menu dan retensi hapus akun (K-09/K-10), serta kolom referral dan jabatan (K-11). Integrasi mobile, dokumen asli, notifikasi dan email, autentikasi, penghapusan akun, serta uji beban tetap memerlukan sistem produksi.
+Font memerlukan koneksi Google Fonts dan menggunakan font sistem jika tidak tersedia. Editor artikel admin menggunakan CKEditor 5 melalui CDN; jika tidak tersedia, kolom teks biasa tetap dapat digunakan.
 
-Nomor KTA contoh menggunakan format `PP-YYYYMMDD-HHMMSS-NNN`: kode provinsi 01–38 berdasarkan urutan abjad, tanggal dan waktu registrasi contoh, serta nomor urut pada detik yang sama. Nomor tersimpan tetap dipertahankan setelah diterbitkan. Waktu registrasi untuk data bawaan adalah simulasi; penomoran ini hanya berlaku pada data lokal browser dan belum menjamin keunikan lintas perangkat.
+## Landing page download APK Android
 
-Daftar kode provinsi 01–38 tersedia sebagai informasi di Organisasi. Pembuatan dan edit akun admin menyediakan password simulasi; data hanya tersimpan di browser dan tidak dapat dipakai untuk login.
+### Tujuan dan tampilan
 
-### Menu dan peran demo
+`download.html` adalah landing page untuk distribusi APK Android secara manual selama aplikasi belum tersedia di Google Play dan App Store. Halaman berdiri sendiri, tanpa navigasi admin atau footer.
 
-Navigasi mengikuti kelompok Ringkasan, Keanggotaan, Pengelolaan, Master Data, dan Pengaturan. Perpanjangan KTA, wilayah administratif, jabatan, dan pengaturan tersedia sebagai contoh lokal. Admin Provinsi dibatasi pada data anggota dan pengusulan DKI Jakarta serta hanya dapat mengelola artikel dan agenda yang dibuat dengan peran demo tersebut. Super Admin melihat seluruh menu. Data master wilayah dan pengaturan hanyalah contoh; perubahan pengaturan tidak mengubah layanan resmi. Perpanjangan, keputusan, akun, dan pembatasan akses tetap berupa simulasi tanpa autentikasi atau otorisasi server.
+- Tombol **Download APK Android** menjadi tindakan utama.
+- Tombol **Panduan instalasi** membuka modal berisi langkah download, izin instalasi, serta instal dan buka aplikasi.
+- Dua mockup menampilkan halaman selamat datang dan beranda aplikasi.
+- Desktop menggunakan dua kolom: informasi aplikasi di kiri dan mockup di kanan, dengan kedua tombol dalam satu baris.
+- Mobile menggunakan pembagian area atas dan bawah masing-masing 50vh. Jika konten atas tidak muat, area bertambah tinggi dan seluruh halaman bergulir.
+- Modal memiliki tombol tutup, dukungan Escape, dan transisi 200ms. Reduced motion menggunakan fade tanpa scale; pembukaan dan penutupan melalui keyboard berlangsung instan.
 
-### Handover admin
+### Status tautan download
 
-Detail anggota menyediakan pilihan tingkat DPP/DPW/DPD dan flag izin pengusulan SK sebagai simulasi. Detail SK menampilkan tempat untuk hasil pembacaan susunan pengurus, dan Organisasi menampilkan SK yang disetujui. Pembacaan Excel, validasi KTA, pengisian SK digital, dan pembatasan pengajuan pada aplikasi anggota belum terhubung; nomenklatur final masih menunggu keputusan organisasi. Menu Pengajuan Artikel menyediakan contoh alur kurasi dan publikasi lokal tanpa mengirim data ke aplikasi anggota.
+Saat ini tombol mengarah sementara ke [gardanasdemhub.id](https://gardanasdemhub.id/), sesuai kebutuhan tahap desain. Tujuan tersebut adalah situs web, belum merupakan tautan file APK. File APK belum disertakan dalam repository. Versi aplikasi, ukuran file, dan minimum Android belum dicantumkan karena belum dikonfirmasi.
 
-### Halaman download Android
+Konfigurasi ada di `download.js`:
 
-Buka `download.html` untuk section download Garda NasDem Hub yang berdiri sendiri, tanpa navigasi atau footer. Gaya dan konfigurasi ada di `download.css` dan `download.js`. Isi konstanta `APK_URL` di `download.js` dengan URL APK yang sudah ditandatangani dan dipublikasikan untuk mengaktifkan tombol. Selama URL kosong, tombol berstatus belum tersedia. File APK belum disertakan; versi, ukuran, dan minimum Android belum dicantumkan karena belum dikonfirmasi.
+```js
+const APK_URL = 'https://gardanasdemhub.id/';
+```
 
-Panduan instalasi mengacu pada [bantuan Android](https://support.google.com/android/answer/9457058) dan [dokumentasi distribusi Android](https://developer.android.com/studio/publish). Menu dan pembatasan instalasi bergantung pada perangkat serta versi Android.
+Untuk integrasi developer:
+
+1. Ganti `APK_URL` dengan URL APK yang sudah ditandatangani dan dipublikasikan, atau ambil nilainya dari sumber data dinamis.
+2. Setelah URL tersedia, isi `href` pada `#download-apk` dan hapus `aria-disabled`.
+3. Sesuaikan teks `#apk-status` agar menjelaskan file APK yang sebenarnya; teks saat ini masih menjelaskan tujuan sementara.
+4. Jika URL belum tersedia atau gagal dimuat, pertahankan tombol tanpa `href`, gunakan `aria-disabled="true"`, dan tampilkan status yang sesuai.
+5. Verifikasi unduhan dan instalasi dengan perangkat Android setelah APK tersedia.
+
+Panduan instalasi mengacu pada [bantuan Android](https://support.google.com/android/answer/9457058) dan [dokumentasi distribusi Android](https://developer.android.com/studio/publish). Nama menu dan pembatasan instalasi mengikuti perangkat serta versi Android. Panduan tidak meminta pengguna menonaktifkan Play Protect.
+
+### File landing page
+
+| File / direktori | Isi |
+| --- | --- |
+| `download.html` | Struktur landing page dan modal panduan instalasi. |
+| `download.css` | Layout responsif, gaya tombol, serta transisi modal. |
+| `download.js` | Konfigurasi tujuan download dan interaksi modal. |
+| `assets/download/app-welcome.png` | Mockup halaman selamat datang. |
+| `assets/download/app-home.png` | Mockup beranda aplikasi. |
+| `assets/download/motion/` | Token dan perilaku interaksi dari motion kit. |
+| `assets/garda-nasdem-hub.png` | Logo aplikasi. |
+| `outputs/download/` | Pratinjau dan catatan verifikasi; screenshot dapat mendahului perubahan terbaru. |
+
+## Prototipe panel admin
+
+### Struktur dan cakupan
+
+Setiap menu memiliki file HTML sendiri, misalnya `statistik.html` dan `anggota.html`. Logika dan gaya bersama berada di `app.js`, `shop-dashboard.css`, `heroicons.js`, dan `kta.css`.
+
+Navigasi mengikuti kelompok Ringkasan, Keanggotaan, Pengelolaan, Master Data, dan Pengaturan. Cakupan prototipe meliputi:
+
+- Dashboard dan statistik dengan kartu status serta filter provinsi, kota, dan unit.
+- Pengelolaan anggota, antrean perubahan jabatan, perpanjangan KTA, dan unit organisasi.
+- Hierarki organisasi, informasi kode provinsi, dan detail SK dengan dokumen PDF contoh.
+- Pratinjau KTA dua sisi mengikuti Figma dan pembuatan PDF melalui dialog cetak browser.
+- Artikel, agenda, pengajuan artikel untuk simulasi kurasi dan publikasi, serta pratinjau gambar artikel.
+- Data master wilayah dan jabatan, akun admin, serta pengaturan lokal.
+
+### Data lokal dan peran demo
+
+Semua nama, angka, dokumen, akun, dan tindakan pada panel admin adalah contoh. Perubahan tersimpan di browser; gunakan **Reset data contoh** di sidebar untuk mengembalikan data awal. Pratinjau artikel dapat menyimpan gambar maksimal 500 KB per gambar; kapasitas total mengikuti penyimpanan browser.
+
+Gunakan **Peran demo** untuk berpindah antara Super Admin dan Admin Provinsi DKI Jakarta. Pilihan dipertahankan selama sesi browser. Super Admin melihat seluruh menu; tampilan Admin Provinsi dibatasi pada contoh cakupan DKI Jakarta serta artikel dan agenda yang dibuat dengan peran tersebut. Pembatasan ini hanya simulasi antarmuka, tanpa autentikasi atau otorisasi server. Pilihan wewenang organisasi juga belum menjadi kontrol akses produksi.
+
+Akun dan password admin bersifat simulasi dan tidak dapat dipakai untuk login. Pengaturan tidak mengubah layanan resmi. Publikasi tidak mengirim notifikasi, dokumen SK tidak benar-benar diunggah, dan KTA maupun QR contoh bukan kartu resmi. Data master wilayah hanya mencakup wilayah contoh.
+
+### Penomoran KTA contoh
+
+Format nomor KTA lokal adalah `PP-YYYYMMDD-HHMMSS-NNN`:
+
+| Bagian | Arti |
+| --- | --- |
+| `PP` | Kode provinsi 01–38 berdasarkan urutan abjad; daftarnya tersedia di Organisasi. |
+| `YYYYMMDD-HHMMSS` | Waktu registrasi contoh. |
+| `NNN` | Nomor urut pada detik yang sama. |
+
+Nomor yang sudah diterbitkan dipertahankan. Waktu registrasi data bawaan adalah simulasi, dan penomoran belum menjamin keunikan lintas perangkat.
+
+### Handover dan integrasi yang belum tersedia
+
+Detail anggota menyediakan pilihan tingkat DPP/DPW/DPD serta flag izin pengusulan SK sebagai simulasi. Detail SK menyediakan tempat hasil pembacaan susunan pengurus; Organisasi menampilkan SK yang disetujui.
+
+Pembacaan Excel, validasi KTA, pengisian SK digital, pembatasan pengajuan pada aplikasi anggota, sinkronisasi mobile, dokumen asli, notifikasi dan email, autentikasi, penghapusan akun, serta uji beban masih memerlukan integrasi produksi. Nomenklatur organisasi final masih menunggu keputusan.
+
+Keputusan PM yang masih diperlukan:
+
+| Referensi | Keputusan |
+| --- | --- |
+| K-02 | Tingkatan dan cakupan admin. |
+| K-03 | Login. |
+| K-04 | Aset resmi KTA. |
+| K-05 / K-06 | Kewenangan dan menu agenda. |
+| K-07 | Verifikasi perubahan data. |
+| K-08 | Akses statistik. |
+| K-09 / K-10 | Menu dan retensi penghapusan akun. |
+| K-11 | Kolom referral dan jabatan. |
+
+## Git dan Vercel
+
+| Pengaturan | Nilai |
+| --- | --- |
+| Repository | [yayajack123/admin-membership](https://github.com/yayajack123/admin-membership) |
+| Project Vercel | `admin-nasdem` |
+| Team | `juliartarya06s-projects` |
+| Framework | Other — halaman statis HTML, CSS, dan JavaScript. |
+| Root directory | Direktori utama repository. |
+| URL project | [admin-nasdem.vercel.app](https://admin-nasdem.vercel.app) |
+| Path landing page APK | `/download.html` |
+
+Project Vercel sudah terhubung ke repository GitHub ini. Perubahan yang di-commit dan di-push diproses melalui integrasi Git Vercel sesuai pengaturan branch dan akses project. Halaman root tetap membuka panel admin melalui `index.html`; landing page download diakses melalui `/download.html`. Deployment dapat meminta login Vercel sesuai pengaturan perlindungan project.
+
+Direktori lokal juga sudah di-link melalui `.vercel/project.json`. Direktori `.vercel` diabaikan oleh Git melalui `.gitignore`; developer lain dapat membuat link lokal sendiri dengan:
+
+```sh
+vercel link --project admin-nasdem --scope juliartarya06s-projects
+```
+
+## Dokumen pendukung
+
+| Dokumen | Kegunaan |
+| --- | --- |
+| [PRD_ADMIN.md](PRD_ADMIN.md) | Kebutuhan panel admin. |
+| [CHECKLIST_PRD_ADMIN.md](CHECKLIST_PRD_ADMIN.md) | Checklist implementasi kebutuhan. |
+| [HANDOVER_PENYESUAIAN_MOBILE_ADMIN.md](HANDOVER_PENYESUAIAN_MOBILE_ADMIN.md) | Catatan handover penyesuaian mobile dan admin. |
+| [BUG-LIST.md](BUG-LIST.md) | Daftar masalah yang dicatat. |
+| [AUDIT_DATA_CONTOH.md](AUDIT_DATA_CONTOH.md) | Audit penggunaan data contoh. |
+| [design.md](design.md) | Referensi desain dan pola modal admin. |
+| [KEBIJAKAN_PRIVASI.md](KEBIJAKAN_PRIVASI.md) | Dokumen kebijakan privasi. |
+| [SYARAT_KETENTUAN.md](SYARAT_KETENTUAN.md) | Dokumen syarat dan ketentuan. |
